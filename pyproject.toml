@@ -4,7 +4,8 @@ version = "0.1.0"
 description = "Data Science Basics with Parallel R and Python"
 readme = "README.md"
 authors = [
-    { name = "Louis Teitelbaum", email = "louist@post.bgu.ac.il" }
+    { name = "Louis Teitelbaum", email = "louist@post.bgu.ac.il" },
+    { name = "Mattan S. Ben-Shachar", email = "mattansb@msbstats.info" }
 ]
 requires-python = ">=3.14"
 dependencies = [

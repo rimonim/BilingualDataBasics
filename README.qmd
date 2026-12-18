@@ -1,0 +1,121 @@
+---
+format: gfm
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+#| include: false
+#| label: setup
+library(tidyverse)
+library(glue)
+```
+
+# Bilingual Data Science in R and Python
+
+[![](https://img.shields.io/badge/Open%20Educational%20Resources-Compatable-brightgreen)](https://creativecommons.org/about/program-areas/education-oer/)
+[![](https://img.shields.io/badge/CC-BY--NC%204.0-lightgray)](http://creativecommons.org/licenses/by-nc/4.0/)
+[![](https://img.shields.io/badge/Language-R-blue)](http://cran.r-project.org/)
+[![](https://img.shields.io/badge/Language-Python-blue)](http://python.org/)
+
+<sub>*Last updated `r Sys.Date()`.*</sub>
+
+This repo contains lesson files for *Bilingual Data Science in R and Python*.
+introduces the fundamentals of R and Python programming for data science. As much as possible, each line of code is written in parallel in R and Python, like so:
+
+![](images/parallel_code.png)
+
+::: {.callout-warning}
+
+These scripts are designed to be explored interactively, to get hands-on experience with the two languages.
+They do not resemble the kind of code or file structure you would see in a real data analysis project.
+
+:::
+
+## Setup
+
+You will need:
+
+1. A fresh installation of [**`R`**](https://cran.r-project.org/) (preferably 4.5.0+) and [**`Python`**](https://www.python.org/) (preferably 3.13+).
+2. [Positron](https://positron.posit.co/download).
+3. The following packages and modules:
+
+::: {.callout-caution}
+
+TODO?
+
+
+<details><summary><i>Installing R Packages ®️</i></summary>
+
+You can install all the R packages used by running:
+
+</details>
+
+<details>
+<summary><i>Installing Python Modules 🐍</i></summary>
+
+You can install all the Python modules with the help of
+
+</details>
+
+:::
+
+## Lessons
+
+```{r}
+#| label: list-lessons
+#| output: asis
+clean_name <- function(x) {
+  safe_words <- c("ggplot", "APIs")
+  x |>
+    basename() |>
+    str_remove("^\\./") |>
+    str_replace_all("-", " ") |>
+    str_split("_", simplify = TRUE) |>
+    map(str_to_title) |>
+    map_chr(str_replace_all, set_names(safe_words, str_to_title(safe_words)))
+}
+
+
+lessons_dir <- list.files(pattern = "^\\d{2}.*", full.names = TRUE)
+
+walk(lessons_dir, function(x) {
+  # Title
+  l <- clean_name(x)
+  glue("{parse_number(l[1])}. **{l[2]}**") |>
+    cat("\n")
+
+  # Lesson scripts
+  script_files <- list.files(x, full.names = TRUE, pattern = "\\.(R|py)$")
+  if (length(script_files) == 0) {
+    return(invisible())
+  }
+
+  split(
+    script_files,
+    script_files |>
+      str_remove_all("\\.(R|py)$")
+  ) |>
+    iwalk(\(file, name) {
+      py_file <- file[str_detect(file, "\\.py$")]
+      r_file <- file[str_detect(file, "\\.R$")]
+      if (length(py_file) != 0 && length(r_file) == 0) {
+        glue("    - {clean_name(name)[2]} ~~R~~ | [py]({py_file})") |>
+          cat("\n")
+      } else if (length(py_file) == 0 && length(r_file) != 0) {
+        glue("    - {clean_name(name)[2]} [R]({r_file}) | ~~py~~") |>
+          cat("\n")
+      } else {
+        glue("    - {clean_name(name)[2]} [R]({r_file}) | [py]({py_file})") |>
+          cat("\n")
+      }
+    })
+})
+```
+
+---
+
+### Acknowledgements
+
+Materials developed by Louis Teitelbaum, Mattan S. Ben-Shachar, and Almog Simchon.
